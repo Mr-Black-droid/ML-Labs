@@ -1,0 +1,6 @@
+{
+  "model": "baseline_cnn",
+  "accuracy": 0.915,
+  "f1": 0.912,
+  "loss": 0.245
+}
