@@ -16,7 +16,7 @@ def benchmark_batch_throughput(
 ):
     """
     Task 3: Plots throughput (samples/sec) against batch size [1, 2, 4, 8, 16, 32, 64, 128]
-    and identifies the point where throughput scaling plateaus / stops improving substantially.
+    and identifies the point where throughput scaling stops improving substantially.
     """
     torch.manual_seed(seed)
     model = model.to(device).eval()
@@ -93,10 +93,7 @@ def benchmark_thread_speedup(
     repetitions: int = 100,
     seed: int = 42,
 ):
-    """
-    Task 4: Varies CPU thread count across [1, 2, 4, 8, max] and plots speedup
-    against ideal linear speedup.
-    """
+
     torch.manual_seed(seed)
     max_threads = os.cpu_count() or 1
     raw_counts = [1, 2, 4, 8, max_threads]
