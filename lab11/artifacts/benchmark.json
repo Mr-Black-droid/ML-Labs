@@ -1,0 +1,24 @@
+{
+  "machine": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "baseline_fp32": {
+    "size_mb": 1.092479,
+    "inference_p50_ms": 12.306750024436042,
+    "total_p50_ms": 26.39415001613088,
+    "total_p95_ms": 32.5523350154981,
+    "rss_mb": 74.022912
+  },
+  "pruned_fp32": {
+    "size_mb": 0.690535,
+    "inference_p50_ms": 7.84499998553656,
+    "total_p50_ms": 20.027049991767853,
+    "total_p95_ms": 25.45821001403965,
+    "rss_mb": 72.9088
+  },
+  "pruned_int8": {
+    "size_mb": 0.232337,
+    "inference_p50_ms": 8.04294997942634,
+    "total_p50_ms": 19.97060002759099,
+    "total_p95_ms": 24.75255003373604,
+    "rss_mb": 74.252288
+  }
+}

@@ -1,0 +1,39 @@
+seed: 42
+experiment_name: mimii_pump_anomaly
+
+paths:                       # relative to the lab11/ folder
+  data_dir: ../data/pump     # must contain train/ and test/
+  artifacts_dir: artifacts
+
+features:
+  sample_rate: 16000
+  n_fft: 1024
+  hop_length: 512
+  n_mels: 128
+  frames: 5                  # input size = n_mels * frames = 640
+
+model:
+  hidden: [128, 128, 128, 128]   # encoder layers; decoder mirrors them
+  bottleneck: 8
+
+training:
+  epochs: 50
+  batch_size: 512
+  lr: 0.001
+  val_fraction: 0.1          # share of NORMAL train clips held out per machine ID
+  train_hop: 4               # use every 4th window: less RAM and time (2 = more data)
+
+detection:
+  threshold_percentile: 95   # percentile of validation-normal clip scores
+
+pruning:
+  amount: 0.3                # fraction of hidden units removed
+  finetune_epochs: 5
+  finetune_lr: 0.0005
+
+quantization:
+  calibration_windows: 2000
+
+constraints:
+  max_latency_ms: 50
+  max_size_mb: 5
