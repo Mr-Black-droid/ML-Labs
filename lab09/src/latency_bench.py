@@ -45,12 +45,7 @@ def measure_single_sample_latency(
     seed: int = 42,
     device: torch.device = torch.device("cpu"),
 ):
-    """
-    Task 1 & Task 2:
-    Follows protocol (seed=42, warmup=10, repetitions=100) for single-sample inference.
-    Captures the very first (cold-start) inference before warm-up, then records steady-state latencies.
-    Reports p50, p95, p99, throughput, and plots a latency histogram.
-    """
+
     torch.manual_seed(seed)
     np.random.seed(seed)
 
