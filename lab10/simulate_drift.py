@@ -4,7 +4,6 @@ from app.monitoring import detect_drift
 
 def main():
     rng = np.random.default_rng(42)
-    # Training reference pixel distribution (normalized Fashion-MNIST-like)
     ref_pixels = rng.normal(loc=0.0, scale=1.0, size=5000)
 
     # 1. No-drift batch
