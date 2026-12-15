@@ -13,15 +13,7 @@ def run_roofline_experiment(
     seed: int = 42,
     device: torch.device = torch.device("cpu"),
 ):
-    """
-    Task 5:
-      - Times matrix multiplications of sizes [128, 256, 512, 1024, 2048].
-        Achieved FLOP/s = 2 * n^3 / time.
-      - Times an element-wise add.
-        Achieved memory bandwidth = 3 * 4 * N / time (bytes/s), converted to GB/s.
-      - Compares against published CPU peak values and classifies workloads as
-        compute-bound or memory-bound.
-    """
+
     torch.manual_seed(seed)
 
     def _sync():
@@ -51,8 +43,6 @@ def run_roofline_experiment(
         achieved_flops = flops / dt if dt > 0 else 0.0
         achieved_gflops = achieved_flops / 1e9
 
-        # Arithmetic intensity for square GEMM (n x n) reading A, B and writing C:
-        # 2*n^3 FLOPs over 3*4*n^2 bytes -> n / 6 FLOPs/byte
         arith_intensity = n / 6.0
 
         gemm_results.append({
