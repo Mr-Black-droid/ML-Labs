@@ -14,10 +14,6 @@ def estimate_training_and_inference_carbon(
     device: torch.device = torch.device("cpu"),
     inference_runs: int = 200,
 ):
-    """
-    Task 6: Estimates energy and carbon for one training run (1 epoch) and one inference run
-    using CodeCarbon, and returns explicit notes on why these figures are estimates.
-    """
     print("\n=== Task 6: Energy & Carbon Estimation (CodeCarbon) ===")
 
     limitations = [
