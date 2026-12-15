@@ -51,11 +51,6 @@ def preprocess_raw_image(raw_img: Union[np.ndarray, list]) -> np.ndarray:
 
 
 def load_model_once(checkpoint_path: str = None, device: torch.device = None) -> Tuple[nn.Module, torch.device]:
-    """
-    Loads the selected model artifact once into memory in eval mode.
-    Falls back to a deterministically initialized/trained FashionMNISTClassifier
-    if no external checkpoint file is present so tests and services run cleanly.
-    """
     if device is None:
         device = torch.device("cpu")
 
