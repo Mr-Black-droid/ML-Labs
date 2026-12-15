@@ -7,7 +7,6 @@ from app.model_loader import FASHION_MEAN, FASHION_STD, load_model_once
 def test_fixed_1000_test_images_accuracy_threshold():
     """
     Regression test on a fixed subset of 1,000 Fashion-MNIST test images.
-    Threshold defaults to (Lab 8 accuracy - 0.02); override via LAB8_ACCURACY env var.
     """
     lab8_acc = float(os.getenv("LAB8_ACCURACY", "0.85"))
     threshold = lab8_acc - 0.02
