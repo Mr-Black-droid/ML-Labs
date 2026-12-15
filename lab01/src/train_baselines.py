@@ -11,7 +11,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
-# Ensure results directory exists next to the lab directory, regardless of cwd.
+# Ensure results directory exists.
 results_dir = pathlib.Path(__file__).resolve().parents[1] / "results"
 results_dir.mkdir(parents=True, exist_ok=True)
 
@@ -54,7 +54,7 @@ for name, model in models.items():
         inf_start = time.perf_counter()
         _ = model.predict(single_sample)
         inf_end = time.perf_counter()
-        latencies.append((inf_end - inf_start) * 1000)  # Convert to milliseconds
+        latencies.append((inf_end - inf_start) * 1000)  
     median_latency = np.median(latencies)
     
     # Save model artifacts
