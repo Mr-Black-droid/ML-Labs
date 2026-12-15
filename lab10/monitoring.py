@@ -21,7 +21,7 @@ def compute_psi(reference: np.ndarray, current: np.ndarray, bins: int = 10, eps:
     edges = np.percentile(ref, quantiles)
     edges[0] = -np.inf
     edges[-1] = np.inf
-    # Ensure strictly increasing edges if quantiles repeat
+
     edges = np.unique(edges)
     if len(edges) < 2:
         return 0.0
@@ -69,11 +69,6 @@ def detect_drift(
 
 
 class RequestLogger:
-    """
-    Appends one JSON record per inference request to logs/requests.jsonl:
-    time, input_hash, prediction, confidence, latency_ms.
-    """
-
     def __init__(self, log_path: str = "logs/requests.jsonl"):
         self.log_path = log_path
         parent = os.path.dirname(self.log_path)
