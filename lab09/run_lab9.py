@@ -44,8 +44,7 @@ def main():
     # Task 4: CPU thread scaling [1, 2, 4, 8, max] vs ideal linear speedup
     benchmark_thread_speedup(model, warmup=warmup, repetitions=repetitions, seed=seed)
 
-    # Task 5: Roofline experiment (GEMM [128..2048] + element-wise add)
-    # Set published_peak_gflops and published_peak_bw_gbps to your CPU's specs if desired.
+    # Task 5: Roofline experiment (GEMM [128..2048] + element-wise add).
     run_roofline_experiment(
         gemm_sizes=(128, 256, 512, 1024, 2048),
         published_peak_gflops=None,
